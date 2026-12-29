@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Follow Analysis</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="popup-header">
+    <div class="brand">
+      <img src="../icons/icon32.png" width="24" height="24" alt="">
+      <h1>GitHub Follow Analysis</h1>
+    </div>
+    <button id="open-options-btn" class="icon-btn" type="button" title="Extension Settings" aria-label="Extension Settings">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.039.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.218c-.428.609-1.176.806-1.82.63l-1.103-.303c-.066-.019-.176-.011-.299.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.212.224l-.288 1.107c-.17.645-.716 1.195-1.459 1.259A8.006 8.006 0 0 1 8 16a8.2 8.2 0 0 1-.701-.031c-.743-.064-1.289-.614-1.459-1.259l-.288-1.107c-.018-.066-.079-.158-.212-.224a5.909 5.909 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a7.977 7.977 0 0 1-.704-1.218c-.315-.675-.111-1.422.364-1.891l.814-.806c.049-.048.098-.147.088-.294a6.213 6.213 0 0 1 0-.772c.01-.147-.039-.246-.088-.294l-.814-.806C.635 6.845.431 6.098.746 5.423a7.977 7.977 0 0 1 .704-1.218c.428-.609 1.176-.806 1.82-.63l1.103.303c.066.019.176.011.299-.071.214-.143.437-.272.668-.386.133-.066.194-.158.212-.224L5.84 1.29c.17-.645.716-1.195 1.459-1.259A8.2 8.2 0 0 1 8 0ZM5.5 8a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="popup-body">
+    <!-- Target Username Section -->
+    <section class="card">
+      <label class="section-label" for="username-input">Target GitHub Account</label>
+      <div class="input-group">
+        <span class="input-prefix">@</span>
+        <input id="username-input" type="text" placeholder="username (e.g. torvalds)" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div id="quick-chips" class="chips-row" hidden></div>
+
+      <div class="action-buttons">
+        <button id="analyze-primary-btn" class="btn primary full" type="button">
+          Analyze Follows
+        </button>
+        <button id="open-dashboard-btn" class="btn secondary full" type="button">
+          Open in Full Tab
+        </button>
+      </div>
+      <div id="launch-error" class="inline-msg error" hidden></div>
+    </section>
+
+    <!-- Token & Rate Limit Section -->
+    <section class="card">
+      <div class="card-head">
+        <span class="section-label">GitHub API &amp; Token</span>
+        <button id="toggle-token-editor-btn" class="link-btn" type="button">Configure</button>
+      </div>
+
+      <div id="auth-status-row" class="auth-status">
+        <span class="status-dot" id="auth-dot"></span>
+        <span id="auth-text">Checking status...</span>
+      </div>
+
+      <div class="rate-box">
+        <div class="rate-meta">
+          <span id="rate-label">Rate Limit: --</span>
+          <span id="rate-reset"></span>
+        </div>
+        <div class="rate-track">
+          <div id="rate-bar" class="rate-fill"></div>
+        </div>
+      </div>
+
+      <div id="token-editor" class="token-editor" hidden>
+        <div class="token-input-row">
+          <input id="token-input" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" spellcheck="false">
+          <button id="show-token-btn" class="btn small" type="button">Show</button>
+        </div>
+        <div class="token-btn-row">
+          <button id="save-token-btn" class="btn primary small" type="button">Save &amp; Verify</button>
+          <button id="clear-token-btn" class="btn small" type="button">Clear</button>
+          <a class="create-token-link" href="https://github.com/settings/tokens/new?description=GitHub%20Follow%20Analysis&scopes=user:follow" target="_blank" rel="noopener">
+            Create Token &#8599;
+          </a>
+        </div>
+        <p class="hint">
+          Grant the <code>user:follow</code> scope to enable one-click Follow &amp; Unfollow and 5,000 requests/hour.
+        </p>
+      </div>
+
+      <div id="token-feedback" class="inline-msg" hidden></div>
+    </section>
+
+    <!-- Quick Toggle -->
+    <label class="toggle-row">
+      <input id="profile-btn-toggle" type="checkbox" checked>
+      <span>Show "Follow Analysis" button on GitHub profiles</span>
+    </label>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
