@@ -224,3 +224,24 @@ GitHub-Follow-Analysis/
 این پروژه تحت مجوز [MIT License](./LICENSE) منتشر شده است.
 
 </div>
+
+<div dir="rtl" align="right">
+
+---
+
+## توسعه‌دهنده و راه‌های ارتباطی
+
+توسعه و نگهداری پروژه توسط **Arash-abraham** انجام شده است.
+
+- **تلگرام:** [@Octawian](https://t.me/Octawian)
+- **ایمیل:** [arashebi777@gmail.com](mailto:arashebi777@gmail.com)
+
+---
+
+<div align="center">
+
+### تقدیم به قهرمانان سرزمینم، ایران ❤️
+
+</div>
+
+</div>
