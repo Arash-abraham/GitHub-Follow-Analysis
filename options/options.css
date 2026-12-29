@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #c9d1d9;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #21262d;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+
+.desc {
+  margin: 0;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.desc code,
+.field label code,
+.help-details code {
+  background: #0d1117;
+  border: 1px solid #21262d;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #c9d1d9;
+}
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  font-size: 13px;
+  color: #c9d1d9;
+}
+
+.status-banner.ok {
+  border-color: rgba(63, 185, 80, 0.45);
+  background: rgba(46, 160, 67, 0.1);
+  color: #3fb950;
+}
+
+.status-banner.warn {
+  border-color: rgba(210, 153, 34, 0.45);
+  background: rgba(187, 128, 9, 0.12);
+  color: #e3b341;
+}
+
+.status-banner.err {
+  border-color: rgba(248, 81, 73, 0.45);
+  background: rgba(248, 81, 73, 0.12);
+  color: #f85149;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="password"],
+input[type="text"],
+input[type="number"] {
+  background: #010409;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #f0f6fc;
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.input-row input {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+input:focus {
+  border-color: #1f6feb;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: #238636;
+  cursor: pointer;
+}
+
+.checkbox-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkbox-row strong {
+  font-size: 13px;
+  color: #f0f6fc;
+}
+
+.checkbox-row span {
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn:hover:not(:disabled) {
+  background: #30363d;
+  border-color: #8b949e;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: #238636;
+  border-color: #238636;
+  color: #ffffff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #2ea043;
+  border-color: #2ea043;
+}
+
+.btn.danger-outline {
+  background: transparent;
+  border-color: #da3633;
+  color: #f85149;
+}
+
+.btn.danger-outline:hover:not(:disabled) {
+  background: rgba(218, 54, 51, 0.15);
+}
+
+.save-msg {
+  font-size: 13px;
+  color: #3fb950;
+}
+
+.help-details {
+  font-size: 13px;
+  color: #8b949e;
+  border-top: 1px solid #21262d;
+  padding-top: 10px;
+}
+
+.help-details summary {
+  cursor: pointer;
+  color: #58a6ff;
+  font-weight: 500;
+}
+
+.help-details ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.help-details li {
+  margin-bottom: 4px;
+}
