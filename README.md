@@ -198,7 +198,6 @@ Released under the [MIT License](./LICENSE).
 
 Developed and maintained by **Arash-abraham**.
 
-- **GitHub:** [Arash-abraham](https://github.com/Arash-abraham)
 - **Telegram:** [@Octawian](https://t.me/Octawian)
 - **Email:** [arashebi777@gmail.com](mailto:arashebi777@gmail.com)
 
@@ -206,7 +205,7 @@ Developed and maintained by **Arash-abraham**.
 
 <div align="center">
 
-### Dedicated to all the heroes of our homeland, Iran. ❤️
+### Dedicated to the heroes of my homeland, Iran. ❤️
 
 </div>
 
