@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
 [![GitHub API](https://img.shields.io/badge/GitHub-REST%20API-181717?style=for-the-badge&logo=github)](https://docs.github.com/en/rest)
 
-[🇬🇧 English](./README.md) · **🇮🇷 فارسی**
+[English](./README.md) · **فارسی**
 
 </div>
 
