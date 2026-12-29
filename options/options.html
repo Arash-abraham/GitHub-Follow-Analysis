@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — GitHub Follow Analysis</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../icons/icon48.png" width="36" height="36" alt="">
+        <div>
+          <h1>GitHub Follow Analysis — Settings</h1>
+          <p>Configure your Personal Access Token, GitHub page integration, and request pacing.</p>
+        </div>
+      </div>
+      <a class="btn" href="../dashboard/dashboard.html">Open Analyzer Dashboard</a>
+    </header>
+
+    <!-- Token Configuration Card -->
+    <section class="card">
+      <h2>GitHub Personal Access Token</h2>
+      <p class="desc">
+        Your token is stored <strong>exclusively in your browser's local storage</strong> and is only sent directly to <code>https://api.github.com</code>.
+        Without a token, GitHub restricts unauthenticated requests to 60/hour and Follow/Unfollow actions are unavailable.
+      </p>
+
+      <div id="token-status-box" class="status-banner">
+        Checking token status...
+      </div>
+
+      <div class="field">
+        <label for="token-input">Personal Access Token (<code>ghp_...</code> or <code>github_pat_...</code>)</label>
+        <div class="input-row">
+          <input id="token-input" type="password" placeholder="Paste your GitHub Personal Access Token here" autocomplete="off" spellcheck="false">
+          <button id="toggle-token-btn" class="btn" type="button">Show</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="save-token-btn" class="btn primary" type="button">Save &amp; Verify Token</button>
+        <button id="clear-token-btn" class="btn danger-outline" type="button">Remove Token</button>
+        <a class="btn" href="https://github.com/settings/tokens/new?description=GitHub%20Follow%20Analysis&scopes=user:follow" target="_blank" rel="noopener">
+          Generate Classic Token (user:follow) &#8599;
+        </a>
+      </div>
+
+      <details class="help-details">
+        <summary>Which token scopes/permissions do I need?</summary>
+        <ul>
+          <li><strong>Tokens (classic):</strong> Enable only the <code>user:follow</code> scope. No repository scopes are needed.</li>
+          <li><strong>Fine-grained personal access tokens:</strong> Under <em>Account permissions</em>, set <strong>Followers</strong> to <em>Read and write</em>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Preferences & Pacing Card -->
+    <section class="card">
+      <h2>Behavior &amp; Request Pacing</h2>
+
+      <label class="checkbox-row">
+        <input id="show-profile-btn" type="checkbox" checked>
+        <div>
+          <strong>Show "Follow Analysis" button on GitHub profile pages</strong>
+          <span>Adds a quick-launch button underneath the followers/following section on GitHub user profiles.</span>
+        </div>
+      </label>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="batch-size">Profile Batch Size (1–50)</label>
+          <input id="batch-size" type="number" min="1" max="50" value="10">
+          <span class="field-hint">Number of user profiles fetched concurrently per batch (default: 10).</span>
+        </div>
+
+        <div class="field">
+          <label for="batch-delay">Batch Delay (ms)</label>
+          <input id="batch-delay" type="number" min="0" max="5000" step="50" value="200">
+          <span class="field-hint">Pause between profile batches in milliseconds (default: 200).</span>
+        </div>
+
+        <div class="field">
+          <label for="unfollow-delay">Bulk Follow / Unfollow Delay (ms)</label>
+          <input id="unfollow-delay" type="number" min="50" max="5000" step="50" value="300">
+          <span class="field-hint">Delay between consecutive follow/unfollow API requests (default: 300).</span>
+        </div>
+
+        <div class="field">
+          <label for="tab-delay">Open Selected Tabs Delay (ms)</label>
+          <input id="tab-delay" type="number" min="0" max="3000" step="20" value="180">
+          <span class="field-hint">Delay between opening background profile tabs (default: 180).</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="save-prefs-btn" class="btn primary" type="button">Save Preferences</button>
+        <button id="reset-prefs-btn" class="btn" type="button">Reset Defaults</button>
+        <span id="prefs-saved-msg" class="save-msg" hidden>Preferences saved!</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
