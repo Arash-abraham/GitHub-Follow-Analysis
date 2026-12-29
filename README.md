@@ -189,3 +189,25 @@ GitHub-Follow-Analysis/
 ## License
 
 Released under the [MIT License](./LICENSE).
+
+<div dir="ltr" align="left">
+
+---
+
+## Developer & Contact
+
+Developed and maintained by **Arash-abraham**.
+
+- **GitHub:** [Arash-abraham](https://github.com/Arash-abraham)
+- **Telegram:** [@Octawian](https://t.me/Octawian)
+- **Email:** [arashebi777@gmail.com](mailto:arashebi777@gmail.com)
+
+---
+
+<div align="center">
+
+### Dedicated to all the heroes of our homeland, Iran. ❤️
+
+</div>
+
+</div>
