@@ -1,191 +1,245 @@
-<div align="center">
-  <img src="icons/icon128.png" width="96" height="96" alt="GitHub Follow Analysis Icon">
-  <h1>GitHub Follow Analysis</h1>
-  <p><strong>Browser Extension (Manifest V3) to analyze GitHub followers &amp; following, detect one-way connections, filter &amp; sort profiles, and bulk follow or unfollow.</strong></p>
+ <div align="center">
 
-  <p>
-    🌐 <strong>Language:</strong> <strong>English</strong> &nbsp;|&nbsp; <a href="./README.fa.md"><strong>فارسی (Persian)</strong></a>
-  </p>
+<img src="icons/icon128.png" width="96" height="96" alt="GitHub Follow Analysis Icon">
+
+# GitHub Follow Analysis
+
+**افزونه مرورگر مبتنی بر Manifest V3 برای تحلیل فالوورها و فالووینگ‌های گیت‌هاب، شناسایی ارتباطات یک‌طرفه، فیلتر و مرتب‌سازی پروفایل‌ها و مدیریت گروهی Follow و Unfollow**
+
+🌐 **زبان:** فارسی (Persian) | [English](./README.md)
+
 </div>
 
- **راهنمای فارسی:** می‌توانید مستندات کامل و آموزش گام‌به‌گام نصب و استفاده به زبان فارسی را [**اینجا بخوانید (README.fa.md)**](./README.fa.md).
+---
+
+## معرفی افزونه
+
+**GitHub Follow Analysis** یک افزونه مرورگر سبک و بدون وابستگی خارجی است که برای مرورگرهای **Chrome، Edge، Brave، Opera، Vivaldi و Firefox** توسعه داده شده است.
+
+این افزونه به شما امکان می‌دهد ارتباطات میان فهرست‌های **Following** و **Followers** هر حساب گیت‌هاب را مستقیماً در سایت GitHub یا از طریق یک داشبورد اختصاصی و تمام‌صفحه بررسی کنید.
+
+افزونه در مدت کوتاهی تمام صفحات فهرست فالوورها و فالووینگ‌ها را بررسی می‌کند، اطلاعات کامل پروفایل کاربران را به‌صورت دسته‌ای دریافت می‌کند و نتایج را در سه بخش کاربردی نمایش می‌دهد:
+
+1. **Not following back (فالو متقابل نکرده‌اند):** حساب‌هایی که شما آن‌ها را فالو کرده‌اید، اما آن‌ها شما را فالو نکرده‌اند.
+2. **Not followed back (هنوز فالو نکرده‌اید):** حساب‌هایی که شما را فالو کرده‌اند، اما هنوز آن‌ها را فالو نکرده‌اید.
+3. **Mutuals (ارتباط دوطرفه):** حساب‌هایی که شما و آن‌ها یکدیگر را فالو کرده‌اید. اطلاعات کامل پروفایل‌های این بخش فقط هنگام بازکردن تب مربوطه دریافت می‌شود تا از مصرف غیرضروری سهمیه API جلوگیری شود.
 
 ---
 
-## Overview
+## قابلیت‌های اصلی
 
-**GitHub Follow Analysis** is a lightweight, dependency-free browser extension for **Chrome, Edge, Brave, Opera, Vivaldi, and Firefox** that lets you inspect the relationship between any GitHub account's **Following** and **Followers** lists directly inside GitHub—or in a dedicated full-page dashboard.
+- **۴ روش آسان برای اجرای تحلیل**
+  - **دکمه اختصاصی در پروفایل GitHub:** اضافه‌شدن دکمه بومی **Follow Analysis** مستقیماً به سایدبار پروفایل کاربران گیت‌هاب.
+  - **پاپ‌آپ نوار ابزار مرورگر (Toolbar Popup):** تشخیص خودکار نام کاربری صفحه فعلی، انتخاب سریع نام کاربری خودتان با یک کلیک یا واردکردن نام کاربری دلخواه.
+  - **منوی کلیک راست (Context Menu):** امکان کلیک راست روی صفحات گیت‌هاب یا لینک پروفایل کاربران و انتخاب گزینه **Analyze GitHub Follows**.
+  - **داشبورد مستقل تمام‌صفحه (Standalone Full-Tab Dashboard):** اجرای تحلیل از هر صفحه‌ای، حتی زمانی که سایت `github.com` باز نیست.
 
-In seconds, it compares every page of `following` and `followers`, fetches rich profile cards in batches, and organizes accounts into three actionable views:
+- **کارت‌های کامل اطلاعات پروفایل (Rich Profile Cards):** نمایش تصویر پروفایل، `@username`، نشان `Org` برای سازمان‌ها، نام نمایشی، بیوگرافی، تعداد مخازن عمومی، تعداد فالوورها و فالووینگ‌ها، موقعیت مکانی و نام شرکت.
 
-1. **Not following back** — Accounts the user follows that do **not** follow them back (one-way following).
-2. **Not followed back** — Accounts that follow the user whom the user does **not** follow back (one-way followers).
-3. **Mutuals** — Accounts with a mutual follow connection (profiles are lazy-loaded only when opened to save API quota).
+- **فیلتر و مرتب‌سازی پیشرفته (Advanced Filter & Sort)**
+  - مرتب‌سازی بر اساس نام کاربری (A→Z و Z→A)، تعداد فالوورها (بیشترین/کمترین)، تعداد فالووینگ‌ها (بیشترین/کمترین) و تعداد مخازن عمومی (بیشترین/کمترین).
+  - فیلتر بر اساس نوع حساب (Account Type): شامل **All Accounts**، **Users Only (Hide Organizations)** و **Organizations Only**. این قابلیت اهمیت زیادی دارد؛ زیرا سازمان‌های گیت‌هاب نمی‌توانند کاربران را به‌صورت متقابل فالو کنند.
+  - فیلتر بر اساس حداقل و حداکثر تعداد فالوورها، حداقل تعداد مخازن عمومی و کامل‌بودن اطلاعات پروفایل شامل **Has Bio**، **Has Location** و **Has Company**.
+  - جستجوی آنی در نام کاربری، نام نمایشی، بیوگرافی، شرکت و موقعیت مکانی.
 
----
+- **فالو و آنفالو تکی و دسته‌جمعی (Single & Bulk Follow / Unfollow)**
+  - امکان فالو یا آنفالو کردن هر حساب با یک کلیک، یا اجرای عملیات گروهی روی حساب‌های انتخاب‌شده همراه با نمایش زنده روند پیشرفت و دکمه **Stop** برای توقف ایمن عملیات در هر لحظه.
 
-## Key Features
+- **بازکردن هم‌زمان چند پروفایل بدون مسدودشدن توسط Popup Blocker**
+  - استفاده از API رسمی مدیریت تب‌های مرورگر برای بازکردن پروفایل‌های انتخاب‌شده در تب‌های پس‌زمینه، بدون ایجاد مشکل با مسدودکننده پنجره‌های بازشو.
 
-- **4 Convenient Ways to Launch**
-  - **GitHub Profile Button:** Adds a native **"Follow Analysis"** button directly on GitHub user profile sidebars.
-  - **Toolbar Popup:** Detect the current GitHub user automatically, switch to your own `@username` in one click, or enter any GitHub username.
-  - **Right-Click Context Menu:** Right-click any GitHub page or link to a `@username` and choose **"Analyze GitHub Follows"**.
-  - **Standalone Full-Tab Dashboard:** Run analyses from anywhere—even when you don't have `github.com` open.
-- **Rich Profile Cards** — Displays avatar, `@username`, `Org` badge for organizations, display name, bio, public repository count, followers, following, location, and company.
-- **Advanced Filter & Sort Drawer**
-  - Sort by **Username (A→Z / Z→A)**, **Followers (High/Low)**, **Following (High/Low)**, or **Public Repos (High/Low)**.
-  - Filter by **Account Type**: *All Accounts*, *Users Only (Hide Organizations)*, or *Organizations Only* — critical because GitHub Organizations cannot follow users back!
-  - Filter by **Min / Max Followers**, **Min Public Repos**, and profile completeness (**Has Bio**, **Has Location**, **Has Company**).
-  - Instant keyword search across username, name, bio, company, and location.
-- **Single & Bulk Follow / Unfollow**
-  - Follow or unfollow individual accounts in one click or run bulk actions on selected accounts with live progress and a **Stop** button to pause safely at any time.
-- **Popup-Blocker-Free Multi-Tab Opener**
-  - Uses the browser extension Tabs API to open selected profiles cleanly in background tabs—never blocked by site popup blockers.
-- **CSV Export**
-  - Export selected or filtered accounts (including bio, stats, company, location, and profile URL) to `.csv` in one click.
-- **Live Rate Limit & Token Verification**
-  - Real-time GitHub API remaining quota indicator and automatic scope verification (`user:follow`).
-- **100% Local & Private**
-  - Zero external servers, zero analytics, zero tracking. Your Personal Access Token stays exclusively in `chrome.storage.local` and is sent only to `https://api.github.com`.
+- **خروجی CSV**
+  - دریافت فهرست حساب‌های انتخاب‌شده یا فیلترشده، همراه با اطلاعاتی مانند بیوگرافی، آمار حساب، شرکت، موقعیت مکانی و لینک پروفایل، در قالب فایل `.csv` تنها با یک کلیک.
+
+- **نمایش زنده محدودیت API و اعتبارسنجی توکن**
+  - نمایش لحظه‌ای تعداد درخواست‌های باقی‌مانده از سهمیه GitHub API و بررسی خودکار دسترسی موردنیاز توکن (`user:follow`).
+
+- **ذخیره‌سازی محلی و حفظ حریم خصوصی**
+  - بدون استفاده از سرورهای واسط، ابزارهای تحلیل‌گر یا سیستم‌های ردیابی. توکن شخصی GitHub شما صرفاً در حافظه محلی مرورگر (`chrome.storage.local`) ذخیره می‌شود و فقط به آدرس `https://api.github.com` ارسال می‌شود.
 
 ---
 
-## Installation
+## راهنمای نصب افزونه
 
-### Google Chrome / Microsoft Edge / Brave / Opera / Vivaldi
+### نصب در Google Chrome، Microsoft Edge، Brave، Opera و Vivaldi
 
-1. **Download or clone this repository** to your computer:
+1. ابتدا مخزن پروژه را دانلود کنید یا با دستور زیر آن را روی سیستم خود کلون کنید:
+
    ```bash
    git clone https://github.com/Arash-abraham/GitHub-Follow-Analysis.git
    ```
-   *(Or click **Code → Download ZIP** on GitHub and extract the ZIP archive.)*
-2. Open your browser's extensions page:
+
+   همچنین می‌توانید از صفحه گیت‌هاب پروژه، روی گزینه **Code → Download ZIP** کلیک کنید و پس از دانلود، فایل ZIP را از حالت فشرده خارج کنید.
+
+2. صفحه مدیریت افزونه‌های مرورگر خود را باز کنید:
+
    - **Chrome:** `chrome://extensions`
    - **Edge:** `edge://extensions`
    - **Brave:** `brave://extensions`
    - **Opera:** `opera://extensions`
-3. Enable **Developer mode** (toggle in the top-right corner).
-4. Click **Load unpacked** and select the `GitHub-Follow-Analysis` folder (the folder containing `manifest.json`).
-5. *(Optional)* Click the puzzle-piece Extensions icon in your browser toolbar and **pin** **GitHub Follow Analysis** for quick access.
 
-### Mozilla Firefox (128+)
+3. گزینه **Developer mode** (حالت توسعه‌دهنده) را از گوشه بالا سمت راست فعال کنید.
 
-1. Clone or download and unzip this repository.
-2. Open `about:debugging#/runtime/this-firefox` in Firefox.
-3. Click **Load Temporary Add-on...** and select the `manifest.json` file inside the `GitHub-Follow-Analysis` directory.
+4. روی دکمه **Load unpacked** کلیک کنید و پوشه اصلی `GitHub-Follow-Analysis` را انتخاب کنید؛ همان پوشه‌ای که فایل `manifest.json` در آن قرار دارد.
 
----
+5. *(اختیاری)* روی آیکون افزونه‌ها (شکل پازل) در نوار ابزار مرورگر کلیک کنید و با انتخاب آیکون Pin کنار **GitHub Follow Analysis**، افزونه را برای دسترسی سریع‌تر در نوار ابزار ثابت کنید.
 
-## Setting Up a GitHub Personal Access Token (Recommended)
+### نصب در Mozilla Firefox (نسخه 128 به بالا)
 
-> **Can I use the extension without a token?**  
-> **Yes!** Read-only analysis works without a token, but GitHub limits unauthenticated requests to **60 requests per hour** and disables **Follow / Unfollow** actions. Adding a Personal Access Token raises your limit to **5,000 requests per hour** and unlocks one-click Follow & Unfollow.
+1. مخزن پروژه را کلون کنید یا فایل ZIP آن را دانلود کرده و از حالت فشرده خارج کنید.
+2. آدرس زیر را در مرورگر فایرفاکس وارد کنید:
 
-### Step 1: Create a Token on GitHub
+   `about:debugging#/runtime/this-firefox`
 
-#### Option A — Personal Access Token (Classic) *(Simplest)*
-1. Go to [**GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)**](https://github.com/settings/tokens/new?description=GitHub%20Follow%20Analysis&scopes=user:follow).
-2. Enter a note (e.g. `GitHub Follow Analysis`) and choose an expiration period.
-3. Check **only** the **`user:follow`** scope *(no `repo` or admin permissions are needed!)*.
-4. Click **Generate token** and copy the generated `ghp_...` token.
-
-#### Option B — Fine-Grained Personal Access Token
-1. Go to [**GitHub → Settings → Developer settings → Fine-grained tokens**](https://github.com/settings/personal-access-tokens/new).
-2. Under **Permissions → Account permissions**, set **Followers** to **Read and write**.
-3. Generate the token and copy the `github_pat_...` value.
-
-### Step 2: Save Your Token in the Extension
-
-You can save your token from **any** of three places:
-- **Toolbar Popup:** Click the extension icon → paste your token in the **GitHub API & Token** card → click **Save & Verify**.
-- **In-Page Modal:** Click **Set Token** in the top-right header of the Follow Analysis modal → paste token → click **Save Token**.
-- **Settings Page:** Right-click the extension icon → **Options** (or click the gear icon in the popup) → paste token → click **Save & Verify Token**.
+3. روی دکمه **Load Temporary Add-on...** کلیک کنید و فایل `manifest.json` موجود در پوشه `GitHub-Follow-Analysis` را انتخاب کنید.
 
 ---
 
-## How to Use
+## ساخت و تنظیم توکن دسترسی شخصی GitHub (Personal Access Token)
 
-### 1. Launch an Analysis
+> **آیا می‌توان بدون توکن از افزونه استفاده کرد؟**
+>
+> **بله!** قابلیت تحلیل و مشاهده اطلاعات به توکن نیاز ندارد؛ اما گیت‌هاب درخواست‌های بدون احراز هویت را به **۶۰ درخواست در ساعت** محدود می‌کند و امکان استفاده از قابلیت‌های **Follow / Unfollow** نیز بدون توکن وجود ندارد.
+>
+> با افزودن یک Personal Access Token، سقف درخواست‌ها به **۵۰۰۰ درخواست در ساعت** افزایش پیدا می‌کند و قابلیت فالو و آنفالو با یک کلیک در دسترس قرار می‌گیرد.
 
-- **From any GitHub Profile Page:**  
-  Visit `https://github.com/<username>` (for example, your own profile) and click the **Follow Analysis** button right below the `followers · following` counter in the left sidebar.
-- **From the Extension Toolbar Popup:**  
-  Click the **GitHub Follow Analysis** icon in your browser toolbar. If you're on a GitHub page, the username is auto-detected; otherwise type any GitHub username (or click your `@username` quick chip) and click **Analyze on GitHub Page** or **Open in Full Tab**.
-- **From the Right-Click Context Menu:**  
-  On `github.com`, right-click anywhere on a profile page—or right-click any link pointing to a GitHub user—and select **Analyze GitHub Follows**.
+### مرحله اول: ساخت توکن در GitHub
 
-### 2. Search, Filter & Sort Accounts
+#### روش اول — Personal Access Token (Classic) *(ساده‌ترین روش)*
 
-- **Search Bar:** Filter instantly by username, display name, bio, company, or location.
-- **Filter & Sort Button (Sliders Icon):** Click the sliders button next to the search box to open the filter drawer:
-  - **Hide Organizations:** Set **Account Type** to **Users Only (Hide Orgs)** in the *Not following back* tab so you don't accidentally unfollow GitHub Organizations (organizations cannot follow users back).
-  - **Sort:** Order accounts by follower count, following count, public repositories, or alphabetically.
-  - **Numeric & Profile Filters:** Narrow by minimum/maximum followers, minimum public repos, or require bio/location/company.
+1. وارد صفحه [ساخت توکن کلاسیک در گیت‌هاب](https://github.com/settings/tokens/new?description=GitHub%20Follow%20Analysis&scopes=user:follow) شوید.
+2. یک توضیح دلخواه برای توکن وارد کنید؛ برای مثال `GitHub Follow Analysis` و مدت اعتبار آن را مشخص کنید.
+3. در بخش دسترسی‌ها، فقط گزینه **`user:follow`** را فعال کنید. نیازی به دسترسی‌های `repo` یا مجوزهای مدیریتی نیست.
+4. روی **Generate token** کلیک کنید و توکن ایجادشده با پیشوند `ghp_...` را کپی کنید.
 
-### 3. Follow, Unfollow, Open Tabs, or Export
+#### روش دوم — Fine-Grained Personal Access Token
 
-- **Single Action:** Click **Unfollow** or **Follow** on any user card.
-- **Bulk Selection:** Click cards (or checkboxes) to select individual accounts, or click **Select All** to select every account matching your active search/filter.
-- **Bulk Unfollow / Follow:** Click **Unfollow N** or **Follow N** in the bottom footer and confirm. Progress updates live, and you can click **Stop** at any moment to halt remaining requests.
-- **Open Selected Tabs:** Click **Open N Tab(s)** to open all selected GitHub profiles in background tabs for manual review.
-- **Export to CSV:** Click **CSV** in the toolbar to download a spreadsheet of your selected (or currently visible) accounts.
+1. وارد صفحه [ساخت Fine-Grained Token در گیت‌هاب](https://github.com/settings/personal-access-tokens/new) شوید.
+2. در بخش **Permissions → Account permissions**، سطح دسترسی **Followers** را روی **Read and write** قرار دهید.
+3. توکن را ایجاد کنید و مقدار تولیدشده با پیشوند `github_pat_...` را کپی کنید.
+
+### مرحله دوم: ذخیره توکن در افزونه
+
+می‌توانید توکن خود را از هر یک از سه بخش زیر ذخیره کنید:
+
+- **Toolbar Popup:** روی آیکون افزونه کلیک کنید، توکن را در بخش **GitHub API & Token** وارد کنید و سپس دکمه **Save & Verify** را بزنید.
+- **In-Page Modal:** در قسمت بالای سمت راست پنجره Follow Analysis روی دکمه **Set Token** کلیک کنید، توکن را وارد کرده و گزینه **Save Token** را انتخاب کنید.
+- **Settings Page:** روی آیکون چرخ‌دنده در پاپ‌آپ کلیک کنید یا از طریق منوی **Options** وارد تنظیمات شوید. سپس توکن را وارد کرده و دکمه **Save & Verify Token** را بزنید.
 
 ---
 
-## Extension Settings
+## آموزش نحوه استفاده از افزونه
 
-Open **Extension Settings** via the gear icon in the popup (or browser extension Options) to customize:
+### ۱. اجرای تحلیل
 
-| Setting | Default | Description |
+- **از طریق پروفایل GitHub:**
+
+  وارد صفحه پروفایل کاربر موردنظر شوید؛ برای مثال:
+
+  `https://github.com/<username>`
+
+  سپس در سایدبار سمت چپ، درست در زیر شمارنده `followers · following`، روی دکمه **Follow Analysis** کلیک کنید.
+
+- **از طریق پاپ‌آپ نوار ابزار مرورگر:**
+
+  روی آیکون **GitHub Follow Analysis** در نوار ابزار مرورگر کلیک کنید.
+
+  اگر در حال مشاهده یکی از صفحات گیت‌هاب باشید، نام کاربری به‌صورت خودکار شناسایی می‌شود. در غیر این صورت می‌توانید نام کاربری دلخواه را وارد کنید یا با کلیک روی گزینه سریع `@username`، نام کاربری خودتان را انتخاب کنید.
+
+  سپس یکی از گزینه‌های زیر را انتخاب کنید:
+
+  - **Analyze on GitHub Page**
+  - **Open in Full Tab**
+
+- **از طریق منوی کلیک راست:**
+
+  در سایت `github.com` روی هر قسمت از صفحه پروفایل یک کاربر یا روی لینک مربوط به حساب کاربری او کلیک راست کنید و گزینه **Analyze GitHub Follows** را انتخاب کنید.
+
+### ۲. جستجو، فیلتر و مرتب‌سازی حساب‌ها
+
+- **نوار جستجو (Search Bar):** با واردکردن نام کاربری، نام نمایشی، بیوگرافی، شرکت یا موقعیت مکانی، نتایج به‌صورت آنی فیلتر می‌شوند.
+
+- **دکمه فیلتر و مرتب‌سازی (Filter & Sort Button):**
+
+  روی آیکون اسلایدر کنار کادر جستجو کلیک کنید تا پنل فیلترها باز شود.
+
+  - **Hide Organizations:** در تب *Not following back*، گزینه **Account Type** را روی **Users Only (Hide Orgs)** قرار دهید تا سازمان‌های گیت‌هاب به‌اشتباه در فهرست آنفالو قرار نگیرند؛ زیرا سازمان‌ها نمی‌توانند کاربران را به‌صورت متقابل فالو کنند.
+  - **Sort:** ترتیب نمایش حساب‌ها را بر اساس تعداد فالوورها، تعداد فالووینگ‌ها، تعداد مخازن عمومی یا ترتیب حروف الفبا تغییر دهید.
+  - **Numeric & Profile Filters:** نتایج را بر اساس حداقل و حداکثر تعداد فالوورها، حداقل تعداد مخازن عمومی یا داشتن اطلاعاتی مانند بیوگرافی، موقعیت مکانی و نام شرکت محدود کنید.
+
+### ۳. فالو، آنفالو، بازکردن تب‌ها و دریافت خروجی
+
+- **عملیات تکی (Single Action):** برای فالو یا آنفالو کردن یک کاربر، روی دکمه **Follow** یا **Unfollow** در کارت پروفایل او کلیک کنید.
+
+- **انتخاب گروهی (Bulk Selection):** با کلیک روی کارت کاربران یا چک‌باکس کنار آن‌ها، حساب‌های موردنظر را انتخاب کنید. همچنین با استفاده از **Select All** می‌توانید تمام حساب‌هایی را که با جستجو و فیلتر فعلی مطابقت دارند، یک‌جا انتخاب کنید.
+
+- **فالو و آنفالو دسته‌جمعی (Bulk Follow / Unfollow):** در نوار پایین پنجره روی گزینه **Unfollow N** یا **Follow N** کلیک کنید و عملیات را تأیید کنید. روند پیشرفت عملیات به‌صورت زنده نمایش داده می‌شود و در هر لحظه می‌توانید با دکمه **Stop** ادامه درخواست‌ها را متوقف کنید.
+
+- **بازکردن تب‌های انتخاب‌شده (Open Selected Tabs):** با کلیک روی دکمه **Open N Tab(s)**، تمام پروفایل‌های انتخاب‌شده در تب‌های پس‌زمینه مرورگر باز می‌شوند تا بتوانید آن‌ها را جداگانه بررسی کنید.
+
+- **دریافت خروجی CSV (Export to CSV):** با کلیک روی دکمه **CSV** در نوار ابزار، اطلاعات حساب‌های انتخاب‌شده یا کاربران قابل‌مشاهده در فیلتر فعلی، در قالب یک فایل CSV دانلود می‌شود.
+
+---
+
+## تنظیمات افزونه (Extension Settings)
+
+برای شخصی‌سازی عملکرد افزونه، از طریق آیکون چرخ‌دنده در پاپ‌آپ یا بخش Options مرورگر وارد تنظیمات شوید.
+
+| تنظیم | مقدار پیش‌فرض | توضیحات |
 | :--- | :---: | :--- |
-| **Show "Follow Analysis" button on GitHub profiles** | `Enabled` | Injects a quick-launch button in GitHub profile sidebars. |
-| **Profile Batch Size** | `10` | Number of user profiles fetched concurrently per batch (`1–50`). |
-| **Batch Delay (ms)** | `200 ms` | Pause between consecutive profile batches. |
-| **Bulk Follow / Unfollow Delay (ms)** | `300 ms` | Pause between sequential follow/unfollow requests to respect GitHub secondary rate limits. |
-| **Open Selected Tabs Delay (ms)** | `180 ms` | Pause between opening selected profile tabs in the background. |
+| **Show "Follow Analysis" button on GitHub profiles** | `Enabled` | نمایش یا مخفی‌کردن دکمه اجرای سریع تحلیل در سایدبار پروفایل‌های گیت‌هاب |
+| **Profile Batch Size** | `10` | تعداد پروفایل‌هایی که در هر دسته به‌صورت هم‌زمان دریافت می‌شوند (`1–50`) |
+| **Batch Delay (ms)** | `200 ms` | مدت مکث بین دریافت دسته‌های متوالی پروفایل‌ها |
+| **Bulk Follow / Unfollow Delay (ms)** | `300 ms` | مدت مکث بین درخواست‌های متوالی فالو و آنفالو برای رعایت محدودیت‌های ثانویه درخواست‌های گیت‌هاب |
+| **Open Selected Tabs Delay (ms)** | `180 ms` | مدت مکث بین بازشدن تب‌های پروفایل‌های انتخاب‌شده در پس‌زمینه مرورگر |
 
 ---
 
-## Project Structure
+## ساختار فایل‌های پروژه (Project Structure)
 
 ```text
 GitHub-Follow-Analysis/
-├── manifest.json              # Manifest V3 configuration
+├── manifest.json              # تنظیمات افزونه بر پایه Manifest V3
 ├── background/
-│   └── service-worker.js      # GitHub API client, token validator, context menu & tab opener
+│   └── service-worker.js      # ارتباط با GitHub API، اعتبارسنجی توکن، منوی کلیک راست و مدیریت تب‌ها
 ├── shared/
-│   └── analyzer-ui.js         # Shared Follow Analysis modal & dashboard UI engine
+│   └── analyzer-ui.js         # موتور رابط کاربری مشترک پنجره تحلیل و داشبورد
 ├── content/
-│   ├── content.css            # Scoped modal, filter drawer & profile button styles
-│   └── content.js             # GitHub SPA observer, sidebar button & message handler
+│   ├── content.css            # استایل پنجره تحلیل، پنل فیلترها و دکمه پروفایل
+│   └── content.js             # نظارت بر ناوبری SPA گیت‌هاب، دکمه سایدبار و مدیریت پیام‌ها
 ├── popup/
-│   ├── popup.html             # Toolbar popup markup
-│   ├── popup.css              # Toolbar popup styles
-│   └── popup.js               # Username detection, token verification & rate limit bar
+│   ├── popup.html             # ساختار پنجره پاپ‌آپ نوار ابزار
+│   ├── popup.css              # استایل‌های پاپ‌آپ
+│   └── popup.js               # تشخیص نام کاربری، اعتبارسنجی توکن و نمایش محدودیت API
 ├── dashboard/
-│   ├── dashboard.html         # Full-page standalone analyzer view
-│   ├── dashboard.css          # Standalone layout styles
-│   └── dashboard.js           # Standalone analyzer bootstrap
+│   ├── dashboard.html         # ساختار داشبورد مستقل و تمام‌صفحه تحلیل
+│   ├── dashboard.css          # استایل‌های داشبورد مستقل
+│   └── dashboard.js           # راه‌اندازی تحلیلگر در داشبورد
 ├── options/
-│   ├── options.html           # Extension settings & PAT guide
-│   ├── options.css            # Settings page styles
-│   └── options.js             # Settings persistence & token validation
-├── icons/                     # Extension icons (SVG + 16/32/48/128 PNG)
-├── README.md                  # English documentation (main)
-├── README.fa.md               # Persian (فارسی) documentation
-└── LICENSE                    # MIT License
+│   ├── options.html           # صفحه تنظیمات افزونه و راهنمای ساخت توکن
+│   ├── options.css            # استایل‌های صفحه تنظیمات
+│   └── options.js             # ذخیره تنظیمات و اعتبارسنجی توکن
+├── icons/                     # آیکون‌های افزونه در قالب SVG و PNG با ابعاد 16، 32، 48 و 128
+├── README.md                  # مستندات انگلیسی پروژه
+├── README.fa.md               # مستندات فارسی پروژه
+└── LICENSE                    # مجوز انتشار MIT
 ```
 
 ---
 
-## Privacy & Security
+## حریم خصوصی و امنیت (Privacy & Security)
 
-- **No hardcoded credentials** and **no third-party servers**.
-- Your GitHub Personal Access Token is stored locally inside your browser (`chrome.storage.local`) and is never exposed to page scripts on websites.
-- Network requests are strictly restricted to `https://api.github.com/*`.
+- هیچ اطلاعات ورود یا توکنی به‌صورت مستقیم در کدهای پروژه قرار داده نشده و از هیچ سرور شخص ثالثی برای پردازش درخواست‌ها استفاده نمی‌شود.
+- توکن شخصی GitHub شما به‌صورت محلی در مرورگر (`chrome.storage.local`) ذخیره می‌شود و در اختیار اسکریپت‌های صفحات وب قرار نمی‌گیرد.
+- تمام درخواست‌های شبکه صرفاً به آدرس رسمی API گیت‌هاب ارسال می‌شوند:
+
+  `https://api.github.com/*`
 
 ---
 
-## License
+## مجوز انتشار (License)
 
-Released under the [MIT License](./LICENSE).
+این پروژه تحت مجوز [**MIT License**](./LICENSE) منتشر شده است.
+
+برای مشاهده جزئیات مجوز، فایل `LICENSE` را مطالعه کنید.
+
